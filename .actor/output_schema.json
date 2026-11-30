@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "IntentRadar Output",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Buying Intent Leads",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}
