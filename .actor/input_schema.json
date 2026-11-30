@@ -1,0 +1,53 @@
+{
+  "title": "IntentRadar Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Topic or product keywords to match against Hacker News threads and GitHub Issues.",
+      "editor": "stringList",
+      "prefill": [
+        "ai",
+        "automation",
+        "saas",
+        "tool",
+        "script"
+      ],
+      "default": [
+        "ai",
+        "automation",
+        "saas",
+        "tool",
+        "script"
+      ]
+    },
+    "minScore": {
+      "title": "Minimum Intent Score",
+      "type": "integer",
+      "description": "Minimum buying-intent score (0-100) required for a lead to be included in the output dataset.",
+      "default": 15,
+      "minimum": 0,
+      "maximum": 100,
+      "editor": "number"
+    },
+    "strict": {
+      "title": "Strict Signal Matching",
+      "type": "boolean",
+      "description": "When enabled, return only leads that match at least one explicit buying-intent pattern (excluding engagement-only matches).",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum number of scored leads to return, sorted by score and engagement descending.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number"
+    }
+  },
+  "required": []
+}

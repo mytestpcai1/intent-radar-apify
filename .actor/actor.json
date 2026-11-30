@@ -1,0 +1,67 @@
+{
+  "actorSpecification": 1,
+  "name": "intent-radar",
+  "title": "IntentRadar — B2B Buying-Intent & Pain-Point Scraper",
+  "description": "Scans Hacker News and GitHub Issues for high buying-intent discussions (willingness to pay, tool requests, alternatives, pain points, automation hires) and scores each lead 0-100.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "fields": {},
+      "views": {
+        "overview": {
+          "title": "Buying Intent Leads",
+          "transformation": {
+            "fields": [
+              "score",
+              "source",
+              "title",
+              "url",
+              "matched_signals",
+              "engagement",
+              "created_utc"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "score": {
+                "label": "Score",
+                "format": "number"
+              },
+              "source": {
+                "label": "Source",
+                "format": "text"
+              },
+              "title": {
+                "label": "Title",
+                "format": "text"
+              },
+              "url": {
+                "label": "URL",
+                "format": "link"
+              },
+              "matched_signals": {
+                "label": "Signals",
+                "format": "array"
+              },
+              "engagement": {
+                "label": "Engagement",
+                "format": "number"
+              },
+              "created_utc": {
+                "label": "Timestamp (UTC)",
+                "format": "text"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
